@@ -1,0 +1,105 @@
+/* ============================================
+   NAV — GLASSMORPHISM + RED GLOW OVERRIDE
+   Add this AFTER your styles.css in index.html
+   ============================================ */
+
+.main-nav {
+    background: rgba(10, 10, 10, 0.45) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(225, 6, 0, 0.25) !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 4px 32px rgba(225, 6, 0, 0.12),
+        0 0 80px rgba(225, 6, 0, 0.06) !important;
+}
+
+/* Subtle red glow line at the very bottom of nav */
+.main-nav::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(225, 6, 0, 0.6) 30%,
+        rgba(225, 6, 0, 0.9) 50%,
+        rgba(225, 6, 0, 0.6) 70%,
+        transparent 100%
+    );
+    filter: blur(1px);
+}
+
+/* Brand — sharper against glass */
+.nav-brand {
+    color: #ffffff !important;
+    text-shadow: 0 0 20px rgba(225, 6, 0, 0.5);
+}
+
+.nav-brand i {
+    color: #e10600;
+    filter: drop-shadow(0 0 8px rgba(225, 6, 0, 0.7));
+}
+
+/* Nav links — glass pill on hover */
+.nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.25s ease !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em !important;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(10px);
+}
+
+/* Active link — glass red pill */
+.nav-link.active {
+    background: rgba(225, 6, 0, 0.2) !important;
+    border-color: rgba(225, 6, 0, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 0 16px rgba(225, 6, 0, 0.25),
+        0 0 4px rgba(225, 6, 0, 0.3) inset !important;
+    text-shadow: 0 0 10px rgba(225, 6, 0, 0.5);
+}
+
+/* Theme toggle button — glass style */
+.theme-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease !important;
+}
+
+.theme-btn:hover {
+    background: rgba(225, 6, 0, 0.15) !important;
+    border-color: rgba(225, 6, 0, 0.4) !important;
+    box-shadow: 0 0 14px rgba(225, 6, 0, 0.2) !important;
+    transform: rotate(180deg) !important;
+}
+
+/* Mobile menu button */
+.mobile-menu-btn {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Mobile nav dropdown — also glass */
+@media (max-width: 768px) {
+    .nav-links.active {
+        background: rgba(10, 10, 10, 0.75) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        border-bottom: 1px solid rgba(225, 6, 0, 0.2) !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    }
+}

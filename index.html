@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 What If Simulator | Ultimate Formula 1 Analytics</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dark-theme.css" id="theme-stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/nav-glass.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <i class="fas fa-flag-checkered"></i>
+            <span>BOX BOX</span>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-page="home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#drivers" class="nav-link" data-page="drivers">
+                <i class="fas fa-user-astronaut"></i> Drivers
+            </a>
+            <a href="#teams" class="nav-link" data-page="teams">
+                <i class="fas fa-users"></i> Teams
+            </a>
+            <a href="#championship" class="nav-link" data-page="championship">
+                <i class="fas fa-trophy"></i> Championships
+            </a>
+            <a href="#simulator" class="nav-link" data-page="simulator">
+                <i class="fas fa-flask"></i> What If Simulator
+            </a>
+            <a href="#weather" class="nav-link" data-page="weather">
+                <i class="fas fa-cloud-rain"></i> Weather Impact
+            </a>
+            <a href="#games" class="nav-link" data-page="games">
+                <i class="fas fa-gamepad"></i> Games
+            </a>
+        </div>
+
+        <div class="nav-controls">
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-container">
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-video-container">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="./assets1/redbullcarliv.mp4" type="video/mp4">
+                <!-- Fallback: You can also use a direct URL -->
+                <!-- <source src="https://your-cdn-link/redbull-video.mp4" type="video/mp4"> -->
+            </video>
+            <div class="video-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="glitch-text" data-text="F1 WHAT IF SIMULATOR">F1 WHAT IF SIMULATOR </h1>
+                    <p class="hero-subtitle">Predict the Unpredictable. Simulate the Impossible.</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">20</span>
+                            <span class="stat-label">Current Drivers</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">10</span>
+                            <span class="stat-label">Teams</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">24</span>
+                            <span class="stat-label">Circuits</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">ML Models</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="navigateTo('simulator')">
+                            <i class="fas fa-play"></i> Launch Simulator
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('championship')">
+                            <i class="fas fa-chart-line"></i> View Championships
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="f1-car-silhouette"></div>
+                    <div class="track-animation"></div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" onclick="navigateTo('simulator')">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Prediction Engine</h3>
+                    <p>Neural networks, Random Forest & Gradient Boosting models predict race outcomes with 94% accuracy.</p>
+                    <div class="feature-hover"></div>
+                </div>
+                
+                <div class="feature-card" onclick="navigateTo('weather')">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-showers-heavy"></i>
+                    </div>
+                    <h3>Weather Impact Simulator</h3>
+                    <p>Analyze how rain affects different drivers. Historical weather patterns for every circuit.</p>
+                    <div class="feature-hover"></div>
+                </div>
+                
+                <div class="feature-card" onclick="navigateTo('championship')">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Historical Championships</h3>
+                    <p>Explore F1 standings from 2020-2025. Compare seasons, analyze trends.</p>
+                    <div class="feature-hover"></div>
+                </div>
+                
+                <div class="feature-card" onclick="navigateTo('games')">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Mini F1 Games</h3>
+                    <p>Test your reflexes with pit stop challenges, lap time predictions, and strategy games.</p>
+                    <div class="feature-hover"></div>
+                </div>
+            </div>
+
+            <div class="live-ticker">
+                <div class="ticker-header">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>LIVE F1 FEED</span>
+                </div>
+                <div class="ticker-content" id="live-ticker">
+                    <span class="ticker-item">2025 Season: McLaren leads Constructors • Lando Norris 423 pts • Max Verstappen 421 pts</span>
+                    <span class="ticker-item">2026 Formula 1 Season Expected to Bring the Biggest Technical Reset in Decades</span>
+                    <span class="ticker-item">Breaking: Audi Officially Joins Formula 1 as a Works Team in 2026</span>
+                    <span class="ticker-item">FIA Confirms 100% Sustainable Fuel for All Teams Starting in 2026</span>
+                    <span class="ticker-item">F1 Enters a New Era: Major 2026 Regulations Set to Transform the Grid</span>
+                    <span class="ticker-item">Mercedes Shock the Grid: George Russell Dominates Season Opener</span>
+                    <span class="ticker-item">Breaking news:Checo perez and valteri bottas to set a comeback in the paddock</span>
+                    <span class="ticker-item">Charles leclerc recently got married to his beautiful wag Alex</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRIVERS PAGE -->
+        <section id="drivers" class="page">
+            <div class="drivers-header-video">
+        <video autoplay muted loop playsinline class="header-video">
+            <source src="./assets1/driverheader.mp4" type="video/mp4">
+            <!-- Fallback: Use any F1 video or Red Bull video -->
+        </video>
+        <div class="header-video-overlay"></div>
+            </div>   
+            <div class="page-header">
+                <h2>THE PADDOCK HEROS</h2>
+                <p>Explore comprehensive career statistics for all 20 Formula 1 drivers</p>
+            </div>
+
+            <div class="drivers-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="driver-search" placeholder="Search drivers...">
+                </div>
+                <select id="driver-filter" class="filter-select">
+                    <option value="all">All Teams</option>
+                    <option value="mclaren">McLaren</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="redbull">Red Bull</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="astonmartin">Aston Martin</option>
+                    <option value="alpine">Alpine</option>
+                    <option value="haas">Haas</option>
+                    <option value="racingbulls">Racing Bulls</option>
+                    <option value="williams">Williams</option>
+                    <option value="sauber">Sauber</option>
+                </select>
+            </div>
+
+            <div class="drivers-grid" id="drivers-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="driver-detail-modal" id="driver-modal">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeDriverModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="driver-profile" id="driver-profile-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- TEAMS PAGE -->
+<section id="teams" class="page">
+
+    <!-- Hero Video Header -->
+    <div class="teams-header-video">
+        <video autoplay muted loop playsinline class="header-video">
+            <source src="./assets1/drivercardvid2.mp4" type="video/mp4">
+        </video>
+        <div class="header-video-overlay"></div>
+
+        <!-- Hero text sits on top of the video -->
+        <div class="teams-hero">
+            <p class="teams-hero-label">2025 Season</p>
+            <h2 class="teams-hero-title">Constructor<br>Profiles</h2>
+            <p class="teams-hero-sub">All 10 Teams · Formula One World Championship</p>
+        </div>
+    </div>
+
+    <!-- Search & Sort Controls -->
+    <div class="teams-controls">
+        <div class="teams-search">
+            <span class="teams-search-icon">🔍</span>
+            <input type="text" id="team-search" placeholder="Search teams, drivers, bases…" aria-label="Search teams" />
+        </div>
+        <button class="teams-sort-btn" data-sort="champs">🏆 Championships</button>
+        <button class="teams-sort-btn" data-sort="wins">🥇 Race Wins</button>
+        <button class="teams-sort-btn" data-sort="founded">📅 Founded</button>
+    </div>
+
+    <!-- Cards Grid — populated by pages/teams.js -->
+    <div class="teams-grid" id="teams-grid"></div>
+
+    <!-- Detail Modal -->
+    <div class="team-modal-overlay" id="team-modal-overlay" role="dialog" aria-modal="true">
+        <div class="team-modal" id="team-modal">
+            <button class="team-modal-close" id="modal-close" aria-label="Close">✕</button>
+            <div id="team-modal-inner">
+                <!-- Populated by pages/teams.js -->
+            </div>
+        </div>
+    </div>
+
+</section>
+        <!-- CHAMPIONSHIP PAGE -->
+        <section id="championship" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-trophy"></i> Historical Championships</h2>
+                <p>F1 World Championship standings 2020-2025</p>
+            </div>
+
+            <div class="championship-controls">
+                <div class="season-selector">
+                    <button class="season-btn active" data-season="2025">2025</button>
+                    <button class="season-btn" data-season="2024">2024</button>
+                    <button class="season-btn" data-season="2023">2023</button>
+                    <button class="season-btn" data-season="2022">2022</button>
+                    <button class="season-btn" data-season="2021">2021</button>
+                    <button class="season-btn" data-season="2020">2020</button>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="drivers">
+                        <i class="fas fa-user"></i> Drivers
+                    </button>
+                    <button class="view-btn" data-view="constructors">
+                        <i class="fas fa-car"></i> Constructors
+                    </button>
+                </div>
+            </div>
+
+            <div class="championship-table-container">
+                <table class="championship-table" id="championship-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Driver/Team</th>
+                            <th>Wins</th>
+                            <th>Podiums</th>
+                            <th>Points</th>
+                            <th>Gap</th>
+                        </tr>
+                    </thead>
+                    <tbody id="championship-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="championship-visualization">
+                <canvas id="championship-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- WHAT IF SIMULATOR PAGE -->
+        <section id="simulator" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-flask"></i> What If Simulator</h2>
+                <p>Predict race outcomes using advanced machine learning models</p>
+            </div>
+
+            <div class="simulator-container">
+                <div class="simulator-panel">
+                    <h3>Scenario Configuration</h3>
+                    
+                    <div class="input-group">
+                        <label>Select Driver</label>
+                        <select id="sim-driver" class="sim-select">
+                            <option value="">Choose Driver...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Swap to Team</label>
+                        <select id="sim-team" class="sim-select">
+                            <option value="">Current Team</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Circuit</label>
+                        <select id="sim-circuit" class="sim-select">
+                            <option value="">Select Circuit...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Weather Condition</label>
+                        <div class="weather-options">
+                            <button class="weather-btn active" data-weather="dry">
+                                <i class="fas fa-sun"></i> Dry
+                            </button>
+                            <button class="weather-btn" data-weather="wet">
+                                <i class="fas fa-cloud-rain"></i> Wet
+                            </button>
+                            <button class="weather-btn" data-weather="mixed">
+                                <i class="fas fa-cloud-sun-rain"></i> Mixed
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>ML Model</label>
+                        <div class="model-options">
+                            <div class="model-card active" data-model="neural">
+                                <i class="fas fa-brain"></i>
+                                <span>Neural Network</span>
+                                <small>Deep Learning</small>
+                            </div>
+                            <div class="model-card" data-model="randomforest">
+                                <i class="fas fa-tree"></i>
+                                <span>Random Forest</span>
+                                <small>Ensemble Method</small>
+                            </div>
+                            <div class="model-card" data-model="gradient">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Gradient Boosting</span>
+                                <small>XGBoost</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="runSimulation()">
+                        <i class="fas fa-play"></i> Run Simulation
+                    </button>
+                </div>
+
+                <div class="simulator-results" id="sim-results">
+                    <div class="results-placeholder">
+                        <i class="fas fa-microchip"></i>
+                        <p>Configure your scenario and run the simulation to see AI predictions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulation-history" id="sim-history">
+                <h3>Recent Simulations</h3>
+                <div class="history-list"></div>
+            </div>
+        </section>
+<!-- WEATHER IMPACT PAGE -->
+<section id="weather" class="page active">
+    <!-- Background Canvas -->
+    <canvas id="weatherCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:0;"></canvas>
+    <div id="sunLayer" style="position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.4s;">
+        <div id="sunOrb" style="position:absolute; top:-60px; right:150px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,#fff9e0 0%,#ffe066 25%,#ff9900 55%,transparent 72%); animation:sunPulse 4s ease-in-out infinite;"></div>
+    </div>
+    <div id="cloudLayer" style="position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.4s;"></div>
+    <div id="fogLayer" style="position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.4s;"></div>
+    <div id="lightning" style="position:fixed; inset:0; pointer-events:none; z-index:0; background:rgba(180,220,255,.04); animation:lightning 7s ease-in-out infinite; opacity:0;"></div>
+
+    <!-- HERO -->
+    <div style="position:relative; z-index:1; padding:60px 2.5rem 40px; border-bottom:1px solid rgba(0,170,255,.1);">
+        <div style="position:absolute; top:-100px; left:-100px; width:600px; height:600px; background:radial-gradient(circle,rgba(0,80,180,.15) 0%,transparent 70%); pointer-events:none;"></div>
+        <div style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:4px; color:#00aaff; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+            <span style="width:30px; height:1px; background:#00aaff;"></span> METEOROLOGICAL ANALYSIS ENGINE
+        </div>
+        <h1 style="font-family:'Orbitron',sans-serif; font-size:clamp(38px,6vw,72px); font-weight:900; line-height:1; letter-spacing:-1px;">
+            WEATHER <span style="color:#00aaff;">IMPACT</span><br>ANALYZER
+        </h1>
+        <p style="font-size:18px; font-weight:400; color:rgba(200,220,255,.6); max-width:560px; margin-top:18px; line-height:1.6;">
+            Historical weather patterns, circuit rainfall data, and driver performance under wet conditions — all in one place.
+        </p>
+        <div style="display:flex; gap:40px; margin-top:50px;">
+            <div><span style="font-family:'Orbitron',sans-serif; font-size:28px; font-weight:700; color:#00aaff;" id="countWetRaces">0</span><div style="font-size:12px; letter-spacing:2px; color:rgba(200,220,255,.5);">Wet Races Analyzed</div></div>
+            <div style="width:1px; background:rgba(0,170,255,.2);"></div>
+            <div><span style="font-family:'Orbitron',sans-serif; font-size:28px; font-weight:700; color:#00aaff;" id="countDrivers">0</span><div style="font-size:12px; letter-spacing:2px; color:rgba(200,220,255,.5);">Drivers Profiled</div></div>
+            <div style="width:1px; background:rgba(0,170,255,.2);"></div>
+            <div><span style="font-family:'Orbitron',sans-serif; font-size:28px; font-weight:700; color:#00aaff;" id="countCircuits">0</span><div style="font-size:12px; letter-spacing:2px; color:rgba(200,220,255,.5);">Circuits Tracked</div></div>
+            <div style="width:1px; background:rgba(0,170,255,.2);"></div>
+            <div><span style="font-family:'Orbitron',sans-serif; font-size:28px; font-weight:700; color:#00aaff;">75 <span style="font-size:16px;color:rgba(200,220,255,.5)">yrs</span></span><div style="font-size:12px; letter-spacing:2px; color:rgba(200,220,255,.5);">Historical Data</div></div>
+        </div>
+    </div>
+
+    <!-- WEATHER STATUS BAR -->
+    <div id="weatherStatusBar" style="position:relative; z-index:2; display:flex; align-items:center; gap:16px; padding:14px 2.5rem; border-bottom:1px solid rgba(255,255,255,.06); font-family:'Share Tech Mono',monospace; font-size:12px; letter-spacing:2px; background:rgba(0,15,40,.65);">
+        <span style="font-size:22px;" id="wsIcon">🌧️</span>
+        <span style="color:rgba(200,220,255,.5);">CONDITION:</span>
+        <span style="font-weight:700; color:#00aaff;" id="wsCondVal">WET RACE</span>
+        <div style="width:1px; height:20px; background:rgba(255,255,255,.1);"></div>
+        <span style="color:rgba(200,220,255,.5);">VISIBILITY:</span>
+        <span style="font-weight:700; color:#ff4466;" id="wsVis">LOW — 50m</span>
+        <div style="width:1px; height:20px; background:rgba(255,255,255,.1);"></div>
+        <span style="color:rgba(200,220,255,.5);">TYRE:</span>
+        <span style="font-weight:700; color:#00aaff;" id="wsTyre">WET COMPOUND</span>
+        <div style="width:1px; height:20px; background:rgba(255,255,255,.1);"></div>
+        <span style="color:rgba(200,220,255,.5);">SC RISK:</span>
+        <span style="font-weight:700; color:#ff8800;" id="wsRisk">HIGH</span>
+    </div>
+
+    <!-- CONDITION SELECTOR -->
+    <div style="position:relative; z-index:1; padding:60px 2.5rem 0;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:36px;">
+            <div style="height:2px; width:40px; background:#e10600;"></div>
+            <div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:20px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Filter by Condition</div>
+                <div style="font-size:14px; color:rgba(200,220,255,.45); letter-spacing:1px;">Select a weather type — the atmosphere changes live</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:48px;">
+            <button class="cond-btn active-wet" data-cond="wet" onclick="setCondition('wet',this)" style="padding:10px 22px; border-radius:4px; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(0,100,200,.2); color:#00aaff; font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:8px; border-color:#00aaff;">
+                <span style="font-size:18px;">🌧️</span> WET
+            </button>
+            <button class="cond-btn" data-cond="dry" onclick="setCondition('dry',this)" style="padding:10px 22px; border-radius:4px; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(10,14,26,.7); color:rgba(200,220,255,.6); font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">☀️</span> DRY
+            </button>
+            <button class="cond-btn" data-cond="intermediate" onclick="setCondition('intermediate',this)" style="padding:10px 22px; border-radius:4px; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(10,14,26,.7); color:rgba(200,220,255,.6); font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">🌦️</span> INTERMEDIATE
+            </button>
+            <button class="cond-btn" data-cond="all" onclick="setCondition('all',this)" style="padding:10px 22px; border-radius:4px; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(10,14,26,.7); color:rgba(200,220,255,.6); font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">📊</span> ALL CONDITIONS
+            </button>
+        </div>
+    </div>
+
+    <!-- DRIVER CARDS -->
+    <div style="position:relative; z-index:1; padding:24px 2.5rem 0;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:36px;">
+            <div style="height:2px; width:40px; background:#e10600;"></div>
+            <div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:20px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Driver Performance — <span id="condLabel" style="color:#00aaff;">Wet</span></div>
+                <div style="font-size:14px; color:rgba(200,220,255,.45); letter-spacing:1px;">Rating based on historical data across all condition races</div>
+            </div>
+        </div>
+        <div class="drivers-grid" id="driverGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;"></div>
+    </div>
+
+    <!-- PODIUM -->
+    <div style="position:relative; z-index:1; padding:60px 2.5rem;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:36px;">
+            <div style="height:2px; width:40px; background:#e10600;"></div>
+            <div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:20px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Wet Weather Specialists</div>
+                <div style="font-size:14px; color:rgba(200,220,255,.45); letter-spacing:1px;">All-time wet race win leaders</div>
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+            <!-- P1 Senna -->
+            <div style="background:rgba(10,14,26,.85); border:1px solid rgba(255,200,0,.3); border-radius:8px; padding:28px 20px; text-align:center; position:relative; overflow:hidden;">
+                <div style="font-family:'Orbitron',sans-serif; font-size:11px; letter-spacing:3px; color:rgba(200,220,255,.4); margin-bottom:16px;">🏆 GREATEST OF ALL TIME</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Ayrton_Senna_1991_Canada.jpg/400px-Ayrton_Senna_1991_Canada.jpg" style="width:84px; height:84px; border-radius:50%; object-fit:cover; margin:0 auto 14px; border:2px solid #00d2be; display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div style="display:none; width:84px; height:84px; border-radius:50%; border:2px solid #00d2be; background:rgba(0,0,0,.4); align-items:center; justify-content:center; margin:0 auto 14px; font-family:'Orbitron',sans-serif; font-size:22px; font-weight:900; color:#00d2be;">AYR</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; margin-bottom:4px;">Ayrton Senna</div>
+                <div style="font-size:12px; color:rgba(200,220,255,.4); letter-spacing:1px; margin-bottom:20px;">McLaren · Williams · Toleman</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:36px; font-weight:900; color:#00aaff; line-height:1;">19</div>
+                <div style="font-size:11px; letter-spacing:2px; color:rgba(200,220,255,.4); text-transform:uppercase; margin-top:4px;">Wet Race Wins</div>
+            </div>
+            <!-- P2 Schumacher -->
+            <div style="background:rgba(10,14,26,.85); border:1px solid rgba(192,192,192,.3); border-radius:8px; padding:28px 20px; text-align:center; position:relative; overflow:hidden;">
+                <div style="font-family:'Orbitron',sans-serif; font-size:11px; letter-spacing:3px; color:rgba(200,220,255,.4); margin-bottom:16px;">🥈 SILVER RAIN</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Michael_Schumacher_2012_Malaysia_FP2_%28cropped%29.jpg/400px-Michael_Schumacher_2012_Malaysia_FP2_%28cropped%29.jpg" style="width:84px; height:84px; border-radius:50%; object-fit:cover; margin:0 auto 14px; border:2px solid #e10600; display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div style="display:none; width:84px; height:84px; border-radius:50%; border:2px solid #e10600; background:rgba(0,0,0,.4); align-items:center; justify-content:center; margin:0 auto 14px; font-family:'Orbitron',sans-serif; font-size:22px; font-weight:900; color:#e10600;">MIC</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; margin-bottom:4px;">Michael Schumacher</div>
+                <div style="font-size:12px; color:rgba(200,220,255,.4); letter-spacing:1px; margin-bottom:20px;">Ferrari · Benetton · Mercedes</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:36px; font-weight:900; color:#00aaff; line-height:1;">13</div>
+                <div style="font-size:11px; letter-spacing:2px; color:rgba(200,220,255,.4); text-transform:uppercase; margin-top:4px;">Wet Race Wins</div>
+            </div>
+            <!-- P3 Verstappen -->
+            <div style="background:rgba(10,14,26,.85); border:1px solid rgba(205,127,50,.3); border-radius:8px; padding:28px 20px; text-align:center; position:relative; overflow:hidden;">
+                <div style="font-family:'Orbitron',sans-serif; font-size:11px; letter-spacing:3px; color:rgba(200,220,255,.4); margin-bottom:16px;">🥉 RAIN MASTER</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Max_Verstappen_2022_%28cropped%29.jpg/400px-Max_Verstappen_2022_%28cropped%29.jpg" style="width:84px; height:84px; border-radius:50%; object-fit:cover; margin:0 auto 14px; border:2px solid #0061ff; display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div style="display:none; width:84px; height:84px; border-radius:50%; border:2px solid #0061ff; background:rgba(0,0,0,.4); align-items:center; justify-content:center; margin:0 auto 14px; font-family:'Orbitron',sans-serif; font-size:22px; font-weight:900; color:#0061ff;">VER</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; margin-bottom:4px;">Max Verstappen</div>
+                <div style="font-size:12px; color:rgba(200,220,255,.4); letter-spacing:1px; margin-bottom:20px;">Red Bull Racing</div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:36px; font-weight:900; color:#00aaff; line-height:1;">9</div>
+                <div style="font-size:11px; letter-spacing:2px; color:rgba(200,220,255,.4); text-transform:uppercase; margin-top:4px;">Wet Race Wins</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CIRCUIT TABLE -->
+    <div style="position:relative; z-index:1; padding:0 2.5rem 60px;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:36px;">
+            <div style="height:2px; width:40px; background:#e10600;"></div>
+            <div>
+                <div style="font-family:'Orbitron',sans-serif; font-size:20px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Circuit Weather Profiles</div>
+                <div style="font-size:14px; color:rgba(200,220,255,.45); letter-spacing:1px;">Historical rainfall probability & conditions per circuit</div>
+            </div>
+        </div>
+        <div style="background:rgba(10,14,26,.85); border:1px solid rgba(0,170,255,.12); border-radius:8px; overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; min-width:800px;">
+                <thead>
+                    <tr style="border-bottom:1px solid rgba(0,170,255,.1); background:rgba(0,170,255,.04);">
+                        <th style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(200,220,255,.45); padding:14px 20px; text-align:left;">Circuit</th>
+                        <th style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(200,220,255,.45); padding:14px 20px; text-align:left;">Country</th>
+                        <th style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(200,220,255,.45); padding:14px 20px; text-align:left;">Rain Probability</th>
+                        <th style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(200,220,255,.45); padding:14px 20px; text-align:left;">Condition</th>
+                        <th style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(200,220,255,.45); padding:14px 20px; text-align:left;">Type</th>
+                    </tr>
+                </thead>
+                <tbody id="circuitTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+        // ==================== DATA ====================
+        const DRIVERS = [
+            { num:1, name:'Max Verstappen', team:'Red Bull', color:'#0061ff', flag:'🇳🇱', initials:'VER', photo:'./assets1/max.jpg', wet:91, braking:88, throttle:93, consistency:89, tire:90 },
+            { num:44, name:'Lewis Hamilton', team:'Ferrari', color:'#e8002d', flag:'🇬🇧', initials:'HAM', photo:'./assets1/Lewis.jpg', wet:88, braking:90, throttle:85, consistency:91, tire:87 },
+            { num:16, name:'Charles Leclerc', team:'Ferrari', color:'#e8002d', flag:'🇲🇨', initials:'LEC', photo:'./assets1/charles.jpg', wet:82, braking:84, throttle:86, consistency:78, tire:83 },
+            { num:63, name:'George Russell', team:'Mercedes', color:'#00d2be', flag:'🇬🇧', initials:'RUS', photo:'./assets1/george.jpg', wet:85, braking:83, throttle:88, consistency:84, tire:86 },
+            { num:4, name:'Lando Norris', team:'McLaren', color:'#ff8000', flag:'🇬🇧', initials:'NOR', photo:'./assets1/lando.jpg', wet:87, braking:86, throttle:89, consistency:88, tire:85 },
+            { num:14, name:'Fernando Alonso', team:'Aston Martin', color:'#006f62', flag:'🇪🇸', initials:'ALO', photo:'./assets1/alonso.jpg', wet:93, braking:91, throttle:87, consistency:94, tire:92 },
+            { num:55, name:'Carlos Sainz', team:'Williams', color:'#005aff', flag:'🇪🇸', initials:'SAI', photo:'./assets1/carlosw.jpeg', wet:79, braking:80, throttle:82, consistency:80, tire:81 },
+            { num:11, name:'Oscar Piastri', team:'Mclaren', color:'#ff8000', flag:'🇲🇽', initials:'OSC', photo:'./assets1/oscar.jpg', wet:72, braking:75, throttle:74, consistency:71, tire:76 }
+        ];
+
+        const CIRCUITS = [
+            {name:'Spa-Francorchamps', country:'🇧🇪 Belgium', rain:72, cond:'wet', type:'permanent'},
+            {name:'Interlagos', country:'🇧🇷 Brazil', rain:68, cond:'wet', type:'permanent'},
+            {name:'Suzuka', country:'🇯🇵 Japan', rain:61, cond:'mixed', type:'permanent'},
+            {name:'Monaco', country:'🇲🇨 Monaco', rain:42, cond:'mixed', type:'street'},
+            {name:'Silverstone', country:'🇬🇧 Britain', rain:55, cond:'mixed', type:'permanent'},
+            {name:'Monza', country:'🇮🇹 Italy', rain:38, cond:'dry', type:'permanent'},
+            {name:'Marina Bay', country:'🇸🇬 Singapore', rain:60, cond:'wet', type:'street'},
+            {name:'Nürburgring', country:'🇩🇪 Germany', rain:80, cond:'wet', type:'permanent'}
+        ];
+
+        // ==================== WEATHER CANVAS ====================
+        const canvas = document.getElementById('weatherCanvas');
+        const ctx = canvas.getContext('2d');
+        let drops = [], currentMode = 'wet';
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnDrops() {
+            drops = [];
+            for(let i=0;i<180;i++) {
+                drops.push({
+                    x: Math.random()*canvas.width,
+                    y: Math.random()*canvas.height,
+                    len: Math.random()*60+20,
+                    speed: Math.random()*7+8,
+                    opacity: Math.random()*.5+.15
+                });
+            }
+        }
+        spawnDrops();
+
+        function animateWeather() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            if(currentMode === 'wet') {
+                drops.forEach(d => {
+                    ctx.strokeStyle = `rgba(130,200,255,${d.opacity})`;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(d.x+7, d.y+d.len);
+                    ctx.stroke();
+                    d.y += d.speed;
+                    d.x += 3.5;
+                    if(d.y > canvas.height+20) {
+                        d.y = -d.len;
+                        d.x = Math.random()*canvas.width;
+                    }
+                });
+            }
+            requestAnimationFrame(animateWeather);
+        }
+        animateWeather();
+
+        // ==================== CONDITION HANDLER ====================
+        let activeCondition = 'wet';
+
+        function setCondition(cond, btn) {
+            activeCondition = cond;
+            currentMode = cond;
+            
+            document.querySelectorAll('.cond-btn').forEach(b => {
+                b.style.background = 'rgba(10,14,26,.7)';
+                b.style.color = 'rgba(200,220,255,.6)';
+                b.style.borderColor = 'rgba(255,255,255,.1)';
+            });
+            
+            btn.style.background = cond === 'wet' ? 'rgba(0,100,200,.2)' : cond === 'dry' ? 'rgba(255,160,0,.15)' : cond === 'intermediate' ? 'rgba(80,180,100,.12)' : 'rgba(10,14,26,.7)';
+            btn.style.color = cond === 'wet' ? '#00aaff' : cond === 'dry' ? '#ffaa00' : cond === 'intermediate' ? '#55cc77' : '#e8f4ff';
+            btn.style.borderColor = cond === 'wet' ? '#00aaff' : cond === 'dry' ? '#ffaa00' : cond === 'intermediate' ? '#55cc77' : 'rgba(255,255,255,.1)';
+            
+            document.getElementById('condLabel').textContent = {
+                wet: 'Wet', dry: 'Dry', intermediate: 'Intermediate', all: 'All Conditions'
+            }[cond] || cond;
+
+            // Update status bar
+            const statusConfig = {
+                wet: {bg:'rgba(0,15,40,.65)', icon:'🌧️', label:'WET RACE', lc:'#00aaff', vis:'LOW — 50m', vc:'#ff4466', tyre:'WET COMPOUND', tc:'#00aaff', risk:'HIGH', rc:'#ff8800'},
+                dry: {bg:'rgba(40,20,0,.55)', icon:'☀️', label:'DRY RACE', lc:'#ffaa00', vis:'CLEAR — 1km+', vc:'#55cc77', tyre:'SOFT/MEDIUM/HARD', tc:'#ffaa00', risk:'LOW', rc:'#55cc77'},
+                intermediate: {bg:'rgba(5,20,8,.6)', icon:'🌦️', label:'INTERMEDIATE', lc:'#55cc77', vis:'MODERATE — 200m', vc:'#ffcc00', tyre:'INTER COMPOUND', tc:'#55cc77', risk:'MED', rc:'#ffcc00'},
+                all: {bg:'rgba(5,8,16,.55)', icon:'📊', label:'ALL CONDITIONS', lc:'#e8f4ff', vis:'VARIES', vc:'#e8f4ff', tyre:'MIXED', tc:'#e8f4ff', risk:'VARIES', rc:'#e8f4ff'}
+            }[cond] || statusConfig.wet;
+
+            document.getElementById('weatherStatusBar').style.background = statusConfig.bg;
+            document.getElementById('wsIcon').textContent = statusConfig.icon;
+            document.getElementById('wsCondVal').textContent = statusConfig.label;
+            document.getElementById('wsCondVal').style.color = statusConfig.lc;
+            document.getElementById('wsVis').textContent = statusConfig.vis;
+            document.getElementById('wsVis').style.color = statusConfig.vc;
+            document.getElementById('wsTyre').textContent = statusConfig.tyre;
+            document.getElementById('wsTyre').style.color = statusConfig.tc;
+            document.getElementById('wsRisk').textContent = statusConfig.risk;
+            document.getElementById('wsRisk').style.color = statusConfig.rc;
+
+            renderDrivers();
+        }
+
+        // ==================== RENDER DRIVERS ====================
+        function renderDrivers() {
+            const grid = document.getElementById('driverGrid');
+            grid.innerHTML = '';
+            
+            DRIVERS.forEach((d, i) => {
+                const ratingColor = activeCondition === 'dry' ? '#ffaa00' : activeCondition === 'intermediate' ? '#55cc77' : '#00aaff';
+                const rating = activeCondition === 'dry' ? Math.round(d.throttle*1.04) : activeCondition === 'intermediate' ? Math.round((d.wet+d.throttle)/2) : d.wet;
+                
+                const card = document.createElement('div');
+                card.style.cssText = `background:rgba(10,14,26,.88); border:1px solid rgba(0,170,255,.12); border-radius:10px; padding:20px; position:relative; overflow:hidden; animation:fadeInUp .6s ease both; animation-delay:${i*0.06}s; border-left:3px solid ${d.color};`;
+                
+                card.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                        <div style="position:relative; flex-shrink:0;">
+                            <img src="${d.photo}" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid ${d.color};" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div style="display:none; width:72px; height:72px; border-radius:50%; border:2px solid ${d.color}; background:rgba(0,0,0,.5); align-items:center; justify-content:center; font-family:'Orbitron',sans-serif; font-size:16px; font-weight:900; color:${d.color};">${d.initials}</div>
+                            <div style="position:absolute; bottom:-4px; right:-4px; background:${d.color}; color:#fff; font-family:'Orbitron',sans-serif; font-size:9px; font-weight:900; padding:2px 5px; border-radius:3px;">${d.num}</div>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; color:#e8f4ff;">${d.name}</div>
+                            <div style="font-size:12px; color:rgba(200,220,255,.45);">${d.team}</div>
+                            <div style="font-size:18px; margin-top:5px;">${d.flag}</div>
+                        </div>
+                        <div style="width:60px; height:60px; position:relative; flex-shrink:0;">
+                            <svg width="60" height="60" viewBox="0 0 60 60">
+                                <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+                                <circle cx="30" cy="30" r="24" fill="none" stroke="${ratingColor}" stroke-width="5" stroke-dasharray="${rating*1.508} 150.8" stroke-linecap="round"/>
+                            </svg>
+                            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; color:${ratingColor};">${rating}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        ${['Wet Braking','Throttle','Consistency','Tyre Mgmt'].map((label, idx) => {
+                            const val = [d.braking, d.throttle, d.consistency, d.tire][idx];
+                            return `<div style="display:flex; flex-direction:column; gap:5px;">
+                                <div style="display:flex; justify-content:space-between; font-size:11px; letter-spacing:1.5px; color:rgba(200,220,255,.4); text-transform:uppercase;">
+                                    <span>${label}</span>
+                                    <span style="color:${d.color}; font-family:'Share Tech Mono',monospace">${val}</span>
+                                </div>
+                                <div style="height:4px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden;">
+                                    <div style="height:100%; width:0; background:linear-gradient(to right,${d.color}55,${d.color}); border-radius:2px; animation:barFill 1s ease .4s forwards;" data-width="${val}%"></div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Animate bars
+            setTimeout(() => {
+                document.querySelectorAll('[data-width]').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 400);
+        }
+
+        // ==================== RENDER CIRCUIT TABLE ====================
+        function renderCircuitTable() {
+            const tbody = document.getElementById('circuitTableBody');
+            tbody.innerHTML = '';
+            
+            CIRCUITS.forEach(c => {
+                const pc = c.rain > 60 ? '#00aaff' : c.rain > 40 ? '#ffcc00' : '#ff6600';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="padding:14px 20px; border-bottom:1px solid rgba(0,170,255,.05);">
+                        <div style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px;">${c.name}</div>
+                    </td>
+                    <td style="padding:14px 20px; border-bottom:1px solid rgba(0,170,255,.05); color:rgba(200,220,255,.7);">${c.country}</td>
+                    <td style="padding:14px 20px; border-bottom:1px solid rgba(0,170,255,.05);">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="flex:1; height:4px; background:rgba(255,255,255,.06); border-radius:2px; max-width:100px;">
+                                <div style="height:100%; width:${c.rain}%; background:${pc}; border-radius:2px;"></div>
+                            </div>
+                            <span style="font-family:'Share Tech Mono',monospace; font-size:12px; color:${pc};">${c.rain}%</span>
+                        </div>
+                    </td>
+                    <td style="padding:14px 20px; border-bottom:1px solid rgba(0,170,255,.05);">
+                        <span style="display:inline-block; padding:3px 10px; border-radius:3px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; background:${c.cond==='wet'?'rgba(0,100,200,.2)':c.cond==='dry'?'rgba(255,100,0,.15)':'rgba(255,200,0,.12)'}; color:${c.cond==='wet'?'#00aaff':c.cond==='dry'?'#ff6600':'#ffcc00'}; border:1px solid ${c.cond==='wet'?'rgba(0,170,255,.3)':c.cond==='dry'?'rgba(255,100,0,.3)':'rgba(255,200,0,.3)'};">${c.cond}</span>
+                    </td>
+                    <td style="padding:14px 20px; border-bottom:1px solid rgba(0,170,255,.05);">
+                        <span style="display:inline-block; padding:3px 10px; border-radius:3px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; background:${c.type==='street'?'rgba(255,34,68,.12)':'rgba(255,200,0,.12)'}; color:${c.type==='street'?'#ff2244':'#ffcc00'}; border:1px solid ${c.type==='street'?'rgba(255,34,68,.3)':'rgba(255,200,0,.3)'};">${c.type}</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ==================== COUNTERS ====================
+        function animateCount(id, target) {
+            const el = document.getElementById(id);
+            if(!el) return;
+            let v = 0;
+            const step = Math.ceil(target/40);
+            const iv = setInterval(() => {
+                v = Math.min(v+step, target);
+                el.textContent = v;
+                if(v >= target) clearInterval(iv);
+            }, 40);
+        }
+
+        // ==================== INIT ====================
+        renderDrivers();
+        renderCircuitTable();
+        
+        window.addEventListener('load', () => {
+            animateCount('countWetRaces', 248);
+            animateCount('countDrivers', 20);
+            animateCount('countCircuits', 24);
+        });
+    </script>
+</section>
+        <!-- GAMES PAGE -->
+        <section id="games" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-gamepad"></i> F1 Arcade</h2>
+                <p>Mini games to test your F1 knowledge and reflexes</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="loadGame('pitstop')">
+                    <div class="game-preview pitstop-game">
+                        <div class="game-animation"></div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Pit Stop Challenge</h3>
+                        <p>Time your pit stop perfectly. Beat the 2.5 second record!</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-clock"></i> Best: 2.41s</span>
+                            <span><i class="fas fa-play"></i> Play Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="loadGame('laptime')">
+                    <div class="game-preview laptime-game">
+                        <div class="game-animation"></div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Lap Time Predictor</h3>
+                        <p>Guess the lap time before the timer stops. How accurate are you?</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-bullseye"></i> Accuracy: 94%</span>
+                            <span><i class="fas fa-play"></i> Play Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="loadGame('strategy')">
+                    <div class="game-preview strategy-game">
+                        <div class="game-animation"></div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Strategy Master</h3>
+                        <p>Choose the right tire strategy to win the race.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-trophy"></i> Wins: 12</span>
+                            <span><i class="fas fa-play"></i> Play Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="loadGame('trivia')">
+                    <div class="game-preview trivia-game">
+                        <div class="game-animation"></div>
+                    </div>
+                    <div class="game-info">
+                        <h3>F1 Trivia Challenge</h3>
+                        <p>Test your knowledge of Formula 1 history and stats.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-star"></i> Score: 8500</span>
+                            <span><i class="fas fa-play"></i> Play Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container" id="game-container">
+                <div class="game-header">
+                    <button class="back-btn" onclick="closeGame()">
+                        <i class="fas fa-arrow-left"></i> Back to Games
+                    </button>
+                    <h3 id="game-title">Game Title</h3>
+                    <div class="game-score">Score: <span id="current-score">0</span></div>
+                </div>
+                <div class="game-canvas" id="game-canvas">
+                    <!-- Game loads here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-flag-checkered"></i>
+                <span>F1 WHAT IF SIMULATOR</span>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#api">API</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://x.com/F1"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.youtube.com/channel/UCB_qr75-ydFVKSF9Dmo6izg"><i class="fab fa-github"></i></a>
+                <a href="https://discord.com/invite/f1"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 F1 What If Simulator. Not affiliated with Formula 1 Group.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data/drivers.js"></script>
+    <script src="js/data/teams.js"></script>
+    <script src="js/data/circuits.js"></script>
+    <script src="js/data/historical-championship.js"></script>
+    <script src="js/ml-models/prediction-engine.js"></script>
+    <script src="js/ml-models/gradient-boosting.js"></script>
+    <script src="js/ml-models/neural-network.js"></script>
+    <script src="js/ml-models/random-forest.js"></script>
+    <script src="js/components/theme-switcher.js"></script>
+    <script src="js/components/driver-selector.js"></script>
+    <script src="js/components/points-table.js"></script>
+    <script src="js/components/team-display.js"></script>
+    <script src="js/components/weather-visualizer.js"></script>
+    <script src="js/pages/drivers1.js"></script>
+    <script src="js/pages/teams.js"></script>
+    <script src="js/pages/championship1.js"></script>
+    <script src="js/pages/simulator.js"></script>
+    <script src="js/pages/weather.js"></script>
+    <script src="js/pages/games.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

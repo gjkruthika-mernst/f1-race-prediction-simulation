@@ -1,0 +1,346 @@
+/* weather.css - Make this beautiful! */
+
+#weather {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #e10600 100%);
+    margin-bottom: 10px;
+}
+
+.page-header h1 i {
+    margin-right: 15px;
+    color: #e10600;
+}
+
+.header-subtitle {
+    color: #8892b0;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Dashboard Grid */
+.weather-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+/* Weather Cards */
+.weather-card {
+    background: rgba(10, 15, 30, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(225, 6, 0, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-5px);
+    border-color: #e10600;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(225, 6, 0, 0.3);
+    padding-bottom: 15px;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    color: #e10600;
+}
+
+.card-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* Circuit Selector */
+.circuit-selector {
+    margin-bottom: 25px;
+}
+
+.circuit-dropdown {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(225, 6, 0, 0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.circuit-dropdown:hover,
+.circuit-dropdown:focus {
+    border-color: #e10600;
+    outline: none;
+    box-shadow: 0 0 15px rgba(225, 6, 0, 0.3);
+}
+
+.circuit-dropdown option {
+    background: #1a1f2f;
+    color: #fff;
+}
+
+/* Weather Metrics */
+.weather-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.metric-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8892b0;
+    font-size: 0.9rem;
+}
+
+.metric-label i {
+    width: 20px;
+    color: #e10600;
+}
+
+.metric-value {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.percentage {
+    color: #e10600;
+    font-size: 1.3rem;
+}
+
+.progress-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e10600, #ff6b6b);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Circuit List */
+.circuits-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.circuits-ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #fff;
+    font-weight: 500;
+}
+
+.circuits-ul li:hover {
+    background: rgba(225, 6, 0, 0.1);
+    padding-left: 25px;
+}
+
+.circuits-ul li.active {
+    background: rgba(225, 6, 0, 0.2);
+    border-left: 3px solid #e10600;
+}
+
+.circuits-ul li span {
+    color: #8892b0;
+    font-size: 0.85rem;
+}
+
+/* Radar Card */
+.radar-card {
+    margin-bottom: 25px;
+}
+
+.radar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#weather-radar {
+    width: 400px;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    border: 2px solid #e10600;
+}
+
+.radar-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.radar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Simulator Controls */
+.simulator-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.scenario-select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(225, 6, 0, 0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.weather-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.weather-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    border-radius: 10px;
+    color: #8892b0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.weather-option i {
+    font-size: 1.2rem;
+}
+
+.weather-option:hover {
+    background: rgba(225, 6, 0, 0.1);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.weather-option.active {
+    background: #e10600;
+    color: #fff;
+    border-color: #e10600;
+}
+
+.analyze-btn {
+    padding: 15px;
+    background: linear-gradient(135deg, #e10600, #ff4444);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.analyze-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(225, 6, 0, 0.5);
+}
+
+/* Simulation Results */
+.simulation-results {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    min-height: 100px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .weather-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .weather-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    #weather {
+        padding: 15px;
+    }
+    
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    #weather-radar {
+        width: 300px;
+        height: 300px;
+    }
+}
